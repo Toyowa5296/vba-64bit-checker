@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {sample,analyze} from './checker.js';
+const a=analyze(sample);assert.equal(a.declCount,4);assert.equal(a.skipped,1);assert.equal(a.results.filter(x=>x.severity==='error').length,3);assert(a.results[0].suggestion.includes('As LongPtr'));
+assert(analyze('Private Declare PtrSafe Function GetTickCount Lib "kernel32" () As Long').results.length===0);
+assert(analyze("' Private Declare Function Foo Lib \"x\" () As Long").declCount===0);
+assert(analyze('Private Declare PtrSafe Function Foo Lib "x" () As Long').results[0].severity==='review');
+assert(analyze('#If Not VBA7 Then\nPrivate Declare Function Foo Lib "x" () As Long\n#End If').declCount===0);
+assert(analyze('#If CUSTOM Then\nPrivate Declare Function Foo Lib "x" () As Long\n#End If').results.every(x=>x.severity==='review'));
+assert(analyze('Private Declare PtrSafe Function CoCreateGuid Lib "ole32" (ByRef g As GUID) As Long').results.every(x=>x.severity==='review'));
+assert(analyze('Private Declare PtrSafe Function GetWindowText Lib "user32" Alias "GetWindowTextA" (ByVal h As LongPtr, ByVal s As String, ByVal n As Long) As Long').results.length===0);
+console.log('8 automated checks passed');
