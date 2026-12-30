@@ -1,0 +1,12 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VBA Windows API宣言の64bit互換性をローカルで確認するツール"><title>VBA 64bit Checker</title><link rel="stylesheet" href="./style.css"></head>
+<body><header><div class="header-inner"><a href="./" class="brand"><span class="logo">&lt;/&gt;</span><span>VBA 64bit Checker</span></a><div class="brand-detail">豊和NKシステム <span>v0.1</span></div></div></header>
+<main><section class="intro"><div class="eyebrow">OFFICE VBA / 64-BIT</div><h1>VBAの64bit互換性をチェック</h1><p>Windows APIの宣言を確認し、修正が必要な箇所と修正候補を見つけます。</p><div class="privacy"><span>●</span> コードはブラウザ内で処理され、外部に送信されません。</div></section>
+<div class="workspace"><section class="panel editor-panel"><div class="panel-head"><div><h2>VBAコード</h2><p>Office 64bit（VBA7）向けに解析</p></div><button id="sample" class="secondary">サンプルを入力</button></div>
+<div class="editor"><div id="nums" aria-hidden="true">1</div><textarea id="code" aria-label="VBAコード" spellcheck="false" autocapitalize="off" placeholder="VBAコードを貼り付けてください…"></textarea></div>
+<div class="editor-footer"><span id="lines">0 行</span><button id="clear" class="linkbtn">クリア</button></div><button class="primary" id="run"><span>✓</span> 互換性チェック</button></section>
+<section class="panel results-panel"><div class="panel-head"><div><h2>解析結果</h2><p id="summary" aria-live="polite">コードを入力してチェックしてください</p></div></div>
+<div class="metrics"><div><span>要修正</span><strong class="red" id="errors">—</strong></div><div><span>要確認</span><strong class="amber" id="reviews">—</strong></div><div><span>解析した宣言</span><strong id="count">—</strong></div></div>
+<div id="results" aria-live="polite"><div class="empty"><span class="empty-icon">✓</span><h3>解析結果がここに表示されます</h3><p>PtrSafe、ポインタ幅、APIの未登録・条件コンパイルを確認します。</p></div></div>
+<div id="filter" hidden><button id="copyAll" class="secondary">修正候補をまとめてコピー</button></div></section></div>
+<section class="notes"><h2>判定について</h2><div class="note-grid"><div><h3>要修正</h3><p>64bit環境で有効と判断された宣言のPtrSafe不足や、既知APIのポインタ型の問題候補。</p></div><div><h3>要確認</h3><p>独自DLL、未登録API、条件式、構造体など、自動判定できない箇所です。</p></div><div><h3>検証が必要です</h3><p>静的解析のため、全API・VBA構文・参照設定は網羅しません。修正後はVBEでコンパイルし実環境で動作確認してください。</p></div></div><a href="https://learn.microsoft.com/ja-jp/office/vba/language/concepts/getting-started/64-bit-visual-basic-for-applications-overview" target="_blank" rel="noopener">Microsoft公式：64bit VBAの概要</a></section>
+</main><footer>© 豊和NKシステム · VBA 64bit Checker</footer><script type="module" src="./app.js"></script></body></html>
